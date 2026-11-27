@@ -1,0 +1,154 @@
+
+/* Reset default browser spacing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Main page */
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f7f1;
+    color: #263b2c;
+    min-height: 100vh;
+}
+
+/* Header */
+header {
+    background: #176b38;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+header h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 16px;
+}
+
+/* Main content */
+main {
+    width: 85%;
+    max-width: 850px;
+    margin: 40px auto;
+}
+
+/* Upload and result sections */
+.upload-section,
+.result-section {
+    background: white;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Section headings */
+h2 {
+    color: #176b38;
+    margin-bottom: 18px;
+}
+
+/* Upload description */
+.upload-section p {
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+/* Image upload input */
+input[type="file"] {
+    display: block;
+    margin: 15px 0;
+    padding: 10px;
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+/* Uploaded image preview */
+#preview {
+    display: none;
+    width: 250px;
+    max-width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    margin: 20px auto;
+    border-radius: 10px;
+}
+
+/* Analyze button */
+button {
+    background: #218c50;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 15px;
+    transition: background 0.3s;
+}
+
+/* Button hover */
+button:hover {
+    background: #176b38;
+}
+
+/* Disabled button */
+button:disabled {
+    background: #8ca995;
+    cursor: not-allowed;
+}
+
+/* Results section */
+.result-section {
+    min-height: 150px;
+    line-height: 1.8;
+}
+
+/* Result heading */
+.result-section h3 {
+    color: #176b38;
+    margin-bottom: 15px;
+}
+
+/* Result paragraphs */
+.result-section p {
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+/* Footer */
+footer {
+    background: #176b38;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* Mobile screen */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 28px;
+    }
+
+    main {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .upload-section,
+    .result-section {
+        padding: 20px;
+    }
+
+    button {
+        width: 100%;
+    }
+}

@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AgroVision AI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🌱 AgroVision AI</h1>
+        <p>Intelligent Crop Disease Detection System</p>
+    </header>
+
+    <main>
+
+        <section class="upload-section">
+
+            <h2>Analyze Your Plant</h2>
+
+            <p>Upload a clear image of a plant leaf.</p>
+
+            <input
+                type="file"
+                id="leafImage"
+                accept="image/*"
+            >
+
+            <div>
+                <img
+                    id="preview"
+                    alt="Leaf preview"
+                >
+            </div>
+
+            <button
+                type="button"
+                id="analyzeBtn"
+            >
+                Analyze Plant with AI
+            </button>
+
+        </section>
+
+        <section class="result-section">
+
+            <h2>AI Analysis Results</h2>
+
+            <p id="result" aria-live="polite">
+                Your plant analysis results will appear here.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>AgroVision AI | Open Innovation Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
