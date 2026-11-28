@@ -4,23 +4,21 @@ const preview = document.getElementById("preview");
 const analyzeBtn = document.getElementById("analyzeBtn");
 const result = document.getElementById("result");
 
-// Display uploaded image
 imageInput.addEventListener("change", function () {
     const file = imageInput.files[0];
 
     if (file) {
         preview.src = URL.createObjectURL(file);
         preview.style.display = "block";
-        result.textContent = "Image uploaded successfully. Click Analyze Plant.";
+        result.textContent = "Image uploaded successfully.";
     }
 });
 
-// Analyze plant image
 analyzeBtn.addEventListener("click", async function () {
     const file = imageInput.files[0];
 
     if (!file) {
-        result.textContent = "Please upload a plant leaf image first.";
+        result.textContent = "Please upload an image first.";
         return;
     }
 
@@ -28,8 +26,7 @@ analyzeBtn.addEventListener("click", async function () {
     formData.append("image", file);
 
     analyzeBtn.disabled = true;
-    analyzeBtn.textContent = "Analyzing...";
-    result.textContent = "AI is analyzing your image. Please wait...";
+    result.textContent = "AI is analyzing your image...";
 
     try {
         const response = await fetch(
@@ -43,18 +40,18 @@ analyzeBtn.addEventListener("click", async function () {
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.error || "Analysis failed");
+            throw new Error(data.error || "Prediction failed");
         }
 
         result.innerHTML = `
             <h3>Analysis Completed!</h3>
-            <p><strong>Detected Crop:</strong> ${data.crop}</p>
-            <p><strong>Predicted Condition:</strong> ${data.disease}</p>
-            <p><strong>Confidence:</strong> ${data.confidence}%</p>
+            <p>Detected Crop: ${data.crop}</p>
+            <p>Predicted Condition: ${data.disease}</p>
+            <p>Confidence: ${data.confidence}%</p>
         `;
 
     } catch (error) {
-        console.error("Prediction error:", error);
+        console.error(error);
         result.textContent = "Error: " + error.message;
 
     } finally {
