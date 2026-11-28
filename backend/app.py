@@ -9,13 +9,13 @@ from database import init_db, save_analysis
 
 app = Flask(__name__)
 
-# Allow the Vercel frontend to access the Render backend
+# Allow your actual Vercel frontend to connect
 CORS(
     app,
     resources={
         r"/*": {
             "origins": [
-                "https://agrovision-ai-separate-mia3663l-campus-coders1.vercel.app"
+                "https://agrovision-ai-separate-mia366o3l-campus-coders1.vercel.app"
             ]
         }
     },
@@ -23,7 +23,7 @@ CORS(
     allow_headers=["Content-Type"]
 )
 
-# Initialize the database
+# Initialize database
 init_db()
 
 
@@ -36,21 +36,27 @@ def home():
 def predict():
 
     if "image" not in request.files:
-        return jsonify({"error": "Please upload an image"}), 400
+        return jsonify({
+            "error": "Please upload an image"
+        }), 400
 
     file = request.files["image"]
 
     if file.filename == "":
-        return jsonify({"error": "No image selected"}), 400
+        return jsonify({
+            "error": "No image selected"
+        }), 400
 
     try:
+        # Read uploaded image
         image = Image.open(
             BytesIO(file.read())
         ).convert("RGB")
 
+        # Predict plant disease
         result = predict_disease(image)
 
-        # Save prediction in SQLite database
+        # Save result in SQLite database
         save_analysis(
             file.filename,
             result["crop"],
@@ -58,6 +64,7 @@ def predict():
             result["confidence"]
         )
 
+        # Return prediction
         return jsonify({
             "crop": result["crop"],
             "disease": result["disease"],
@@ -73,4 +80,8 @@ def predict():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=False)
+    app.run(
+        host="0.0.0.0",
+        port=5000,
+        debug=False
+    )
