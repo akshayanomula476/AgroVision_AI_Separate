@@ -15,6 +15,7 @@ CORS(
     resources={
         r"/*": {
             "origins": [
+                "https://agrovision-ai-separate-new-git-main-campus-coders1.vercel.app",
                 "https://agrovision-ai-separate-mia366o3l-campus-coders1.vercel.app"
             ]
         }
