@@ -1,8 +1,12 @@
 
 from transformers import pipeline
+from functools import lru_cache
 
-# Load the AI model
+# Load the AI model only once and reuse it
+@lru_cache(maxsize=1)
 def load_model():
+
+    print("Loading Plant Disease AI Model...")
 
     classifier = pipeline(
         "image-classification",
@@ -10,6 +14,8 @@ def load_model():
         revision="v1.0",
         device=-1
     )
+
+    print("Plant Disease AI Model Loaded Successfully!")
 
     return classifier
 
