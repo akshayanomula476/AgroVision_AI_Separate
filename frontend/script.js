@@ -4,6 +4,14 @@ const preview = document.getElementById("preview");
 const analyzeBtn = document.getElementById("analyzeBtn");
 const result = document.getElementById("result");
 
+// Automatically select the correct backend
+const API_URL =
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1"
+        ? "http://127.0.0.1:5000/predict"
+        : "https://agrovision-ai-separate.onrender.com/predict";
+
+// Preview uploaded image
 imageInput.addEventListener("change", function () {
     const file = imageInput.files[0];
 
@@ -14,6 +22,7 @@ imageInput.addEventListener("change", function () {
     }
 });
 
+// Analyze plant image
 analyzeBtn.addEventListener("click", async function () {
     const file = imageInput.files[0];
 
@@ -26,16 +35,14 @@ analyzeBtn.addEventListener("click", async function () {
     formData.append("image", file);
 
     analyzeBtn.disabled = true;
-    result.textContent = "AI is analyzing your image...";
+    analyzeBtn.textContent = "Analyzing...";
+    result.textContent = "AI is analyzing your image. Please wait...";
 
     try {
-        const response = await fetch(
-            "https://agrovision-ai-separate.onrender.com/predict",
-            {
-                method: "POST",
-                body: formData
-            }
-        );
+        const response = await fetch(API_URL, {
+            method: "POST",
+            body: formData
+        });
 
         const data = await response.json();
 
@@ -51,8 +58,10 @@ analyzeBtn.addEventListener("click", async function () {
         `;
 
     } catch (error) {
-        console.error(error);
-        result.textContent = "Error: " + error.message;
+        console.error("Prediction Error:", error);
+
+        result.textContent =
+            "Unable to connect to the AI backend. Please try again.";
 
     } finally {
         analyzeBtn.disabled = false;
