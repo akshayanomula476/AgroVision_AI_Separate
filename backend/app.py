@@ -8,7 +8,20 @@ from model import predict_disease
 from database import init_db, save_analysis
 
 app = Flask(__name__)
-CORS(app)
+
+# Allow the Vercel frontend to access the Render backend
+CORS(
+    app,
+    resources={
+        r"/*": {
+            "origins": [
+                "https://agrovision-ai-separate-mia3663l-campus-coders1.vercel.app"
+            ]
+        }
+    },
+    methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type"]
+)
 
 # Initialize the database
 init_db()
@@ -37,7 +50,7 @@ def predict():
 
         result = predict_disease(image)
 
-        # Save the prediction in SQLite
+        # Save prediction in SQLite database
         save_analysis(
             file.filename,
             result["crop"],
@@ -49,10 +62,15 @@ def predict():
             "crop": result["crop"],
             "disease": result["disease"],
             "confidence": result["confidence"]
-        })
+        }), 200
 
     except Exception as error:
-        return jsonify({"error": str(error)}), 500
+        app.logger.exception("Prediction failed")
+
+        return jsonify({
+            "error": str(error)
+        }), 500
+
 
 if __name__ == "__main__":
-    app.run(debug=False, port=5000)
+    app.run(host="0.0.0.0", port=5000, debug=False)
