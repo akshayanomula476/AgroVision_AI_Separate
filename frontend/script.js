@@ -9,7 +9,7 @@ const API_URL =
     window.location.hostname === "localhost" ||
     window.location.hostname === "127.0.0.1"
         ? "http://127.0.0.1:5000/predict"
-        : "https://edition-reached-amazing-conduct.trycloudflare.com/predict";
+        : "https://stage-backing-address-ltd.trycloudflare.com/predict";
 
 // Preview uploaded image
 imageInput.addEventListener("change", function () {
@@ -59,7 +59,6 @@ analyzeBtn.addEventListener("click", async function () {
 
     } catch (error) {
         console.error("Prediction Error:", error);
-
         result.textContent =
             "Unable to connect to the AI backend. Please try again.";
 
