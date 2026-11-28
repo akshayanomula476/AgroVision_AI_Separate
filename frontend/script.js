@@ -9,7 +9,7 @@ const API_URL =
     window.location.hostname === "localhost" ||
     window.location.hostname === "127.0.0.1"
         ? "http://127.0.0.1:5000/predict"
-        : "https://karen-cedar-wine-hints.trycloudflare.com/predict";
+        : "https://edition-reached-amazing-conduct.trycloudflare.com/predict";
 
 // Preview uploaded image
 imageInput.addEventListener("change", function () {
